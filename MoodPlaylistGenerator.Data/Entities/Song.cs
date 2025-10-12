@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace MoodPlaylistGenerator.Models
+namespace MoodPlaylistGenerator.Data.Entities
 {
     public class Song
     {
@@ -12,9 +12,15 @@ namespace MoodPlaylistGenerator.Models
         [Required]
         public string Artist { get; set; } = string.Empty;
         
-        [Required]
         [Url]
-        public string YouTubeUrl { get; set; } = string.Empty;
+        public string? YouTubeUrl { get; set; }
+        
+        // Properties for local media files
+        public string? LocalFilePath { get; set; }
+        public string? FileName { get; set; }
+        public string? ContentType { get; set; }
+        public long? FileSizeBytes { get; set; }
+        public MediaType MediaType { get; set; } = MediaType.YouTube;
         
         public int UserId { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
